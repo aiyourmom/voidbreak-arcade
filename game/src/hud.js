@@ -79,7 +79,7 @@ export function drawHud(ctx, world) {
 
 export function drawTitle(ctx, world) {
   ctx.save();
-  ctx.fillStyle = 'rgba(7, 3, 18, 0.55)';
+  ctx.fillStyle = 'rgba(7, 3, 18, 0.78)';
   ctx.fillRect(0, 0, FIELD.width, FIELD.height);
   text(ctx, 'VOIDBREAK', FIELD.width / 2, 190, 96, COLOURS.planet, 'center', '900');
   text(ctx, 'ONE BUTTON. ONE PLANET. NO MERCY.', FIELD.width / 2, 252, 24, COLOURS.gold, 'center', '800');

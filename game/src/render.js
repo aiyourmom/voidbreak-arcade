@@ -54,7 +54,7 @@ export function createRenderer(canvas) {
     ctx.globalAlpha = 1;
   }
 
-  function drawPlanet(world) {
+  function drawPlanet(world, showLabel) {
     const pulse = 1 + 0.05 * Math.sin(world.time * 2.4);
     const glow = ctx.createRadialGradient(
       PLANET.x, PLANET.y, PLANET.coreRadius * 0.4,
@@ -91,7 +91,7 @@ export function createRenderer(canvas) {
     ctx.arc(PLANET.x, PLANET.y, ORBIT.radius, 0, Math.PI * 2);
     ctx.stroke();
 
-    drawPlanetLabel(ctx);
+    if (showLabel) drawPlanetLabel(ctx);
   }
 
   function drawShip(world) {
@@ -245,7 +245,9 @@ export function createRenderer(canvas) {
       ctx.translate((Math.sin(state.time * 61) * mag), (Math.cos(state.time * 53) * mag));
     }
     drawBackground(state);
-    drawPlanet(state);
+    // Title and game-over screens hide the planet label: it would collide
+    // with the text printed over the planet.
+    drawPlanet(state, screen !== SCREEN_TITLE && screen !== SCREEN_OVER);
     if (screen === SCREEN_PLAY || screen === SCREEN_PAUSED || screen === SCREEN_OVER) {
       drawEnemies(state);
       drawBolts(state);
